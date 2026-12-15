@@ -1,1 +1,94 @@
-{"_ai_picks说明":"AI 精选来源，默认 AIHOT 精选 + X 热议。安装时 AI 会问你保留还是更换；想换就改这个数组。","_podcasts说明":"长访谈追踪源，默认6个。安装时 AI 会问你保留还是更换；想换就把这个数组换成你想追的节目，每个填名字和更新检查方式（RSS 地址或节目主页链接）。","_refresh说明":"每天自动刷新时间：热搜、低粉监测、长访谈、AI 精选一起刷新。改了这里要同步改定时任务。","_tracks说明":"你的赛道。监测关键词和拆解改写的风格都按这个来。不是做 AI 口播的，换成你自己的赛道。","_说明":"复制本文件为 config.json 后按你的情况修改。安装时 AI 会主动问你长访谈源和 AI 精选是保留默认还是更换，答案就落在这里。不要把抖音账号、密码、cookie 等私人信息写进这个文件。","ai_picks_sources":["AIHOT精选","X热议"],"extract":{"_说明":"提取文案：先抓抖音自带字幕，没有字幕用本地语音识别。本地识别免费、不吃 AI 额度，提取一条约十几分钟。","local_asr":"sherpa-onnx + SenseVoice 中文模型","prefer_builtin_captions":true},"hot_topics":{"_说明":"热搜前10：平台列表、每平台条数、置顶平台、需要单独标出的关键词。","highlight_keywords":["AI","人工智能","大模型","智能体"],"pin_platform":"douyin","platforms":["douyin","weibo","xiaohongshu","bilibili","zhihu"],"top_n":10},"monitor":{"_说明":"低粉爆款标准：粉丝上限、点赞下限、是否只收当月发布。核实不到数据的视频只进待核实线索，不编造数字，这条不可配置关闭。","current_month_only":true,"max_followers":20000,"min_likes":1000,"platform":"douyin","prefer_talking_head":true},"podcasts":[{"check":"RSS 或节目主页链接，安装时由 AI 填入","name":"Dwarkesh Podcast"},{"check":"RSS 或节目主页链接，安装时由 AI 填入","name":"Lex Fridman Podcast"},{"check":"RSS 或节目主页链接，安装时由 AI 填入","name":"No Priors"},{"check":"RSS 或小宇宙节目页链接，安装时由 AI 填入","name":"硅谷101"},{"check":"RSS 或小宇宙节目页链接，安装时由 AI 填入","name":"张小珺商业访谈录"},{"check":"RSS 或小宇宙节目页链接，安装时由 AI 填入","name":"晚点聊 LateTalk"}],"refresh_time":"08:00","rewrite":{"_说明":"拆解改写的口播稿时长选项和默认时长。","default_duration_seconds":60,"durations_seconds":[45,60,90]},"timezone":"Asia/Shanghai","tracks":["AI+个人商业实战","AI赚钱","AI生产力","AI个人成长","AI前沿探索"]}
+{
+  "_ai_picks说明": "AI 精选来源，默认 AIHOT 精选 + X 热议。安装时 AI 会问你保留还是更换；想换就改这个数组。",
+  "_podcasts说明": "长访谈追踪源，默认6个。安装时 AI 会问你保留还是更换；想换就把这个数组换成你想追的节目，每个填名字和更新检查方式（RSS 地址或节目主页链接）。",
+  "_refresh说明": "每天自动刷新时间：热搜、低粉监测、长访谈、AI 精选一起刷新。改了这里要同步改定时任务。",
+  "_tracks说明": "你的赛道。监测关键词和拆解改写的风格都按这个来。不是做 AI 口播的，换成你自己的赛道。",
+  "_说明": "复制本文件为 config.json 后按你的情况修改。安装时 AI 会主动问你长访谈源和 AI 精选是保留默认还是更换，答案就落在这里。不要把抖音账号、密码、cookie 等私人信息写进这个文件。",
+  "ai_picks_sources": [
+    "AIHOT精选",
+    "X热议"
+  ],
+  "extract": {
+    "_说明": "文案自动提取为实验/暂停状态（2026-12-15 作者决定暂时不用，长视频不可靠），默认关闭，不得宣传成稳定可用。重启须先离线验证覆盖率、真实账号单次测试、真风控长冷却、技术失败如实分类。",
+    "status": "paused_experimental",
+    "enabled": false,
+    "local_asr": "sherpa-onnx + SenseVoice 中文模型（仅实验，默认不装）",
+    "prefer_builtin_captions": true
+  },
+  "hot_topics": {
+    "_说明": "热搜前10：平台列表、每平台条数、置顶平台、需要单独标出的关键词。",
+    "highlight_keywords": [
+      "AI",
+      "人工智能",
+      "大模型",
+      "智能体"
+    ],
+    "pin_platform": "douyin",
+    "platforms": [
+      "douyin",
+      "weibo",
+      "xiaohongshu",
+      "bilibili",
+      "zhihu"
+    ],
+    "top_n": 10,
+    "link_strategy": {
+      "douyin": "复制口令带真实热搜链接",
+      "weibo": "官方移动版 m.weibo.cn",
+      "xiaohongshu": "复制关键词去App搜索",
+      "bilibili": "直达官方视频页",
+      "zhihu": "直达官方问题页"
+    }
+  },
+  "monitor": {
+    "_说明": "低粉爆款标准：粉丝上限、点赞下限、点赞必须大于粉丝、是否只收当月。核实不到数据的视频只进待核实线索，不编造数字，这条不可配置关闭。",
+    "current_month_only": true,
+    "max_followers": 20000,
+    "min_likes": 1000,
+    "platform": "douyin",
+    "prefer_talking_head": true,
+    "likes_must_exceed_followers": true
+  },
+  "podcasts": [
+    {
+      "check": "RSS 或节目主页链接，安装时由 AI 填入",
+      "name": "Dwarkesh Podcast"
+    },
+    {
+      "check": "RSS 或节目主页链接，安装时由 AI 填入",
+      "name": "Lex Fridman Podcast"
+    },
+    {
+      "check": "RSS 或节目主页链接，安装时由 AI 填入",
+      "name": "No Priors"
+    },
+    {
+      "check": "RSS 或小宇宙节目页链接，安装时由 AI 填入",
+      "name": "硅谷101"
+    },
+    {
+      "check": "RSS 或小宇宙节目页链接，安装时由 AI 填入",
+      "name": "张小珺商业访谈录"
+    },
+    {
+      "check": "RSS 或小宇宙节目页链接，安装时由 AI 填入",
+      "name": "晚点聊 LateTalk"
+    }
+  ],
+  "refresh_time": "08:00",
+  "timezone": "Asia/Shanghai",
+  "tracks": [
+    "AI+个人商业实战",
+    "AI赚钱",
+    "AI生产力",
+    "AI个人成长",
+    "AI前沿探索"
+  ],
+  "account_name": "Sunday",
+  "_account_name说明": "你的账号名。轻度整理时身份替换用：原文关注引导、自称、主页/橱窗/私信我全部换成这个名字；原博主个人成绩不冒充、改转述。安装时 AI 会问你。",
+  "light_edit": {
+    "_说明": "轻度整理不是重写：保留原文80%以上原词原句与风格，只去口水词卡顿重复、微调语序、按口播节奏分段，开头拎原文最亮眼结果/金句；禁止书面化AI味词、擅自加观点金句、结尾强行升华。无时长选项。",
+    "min_original_ratio": 0.8,
+    "identity_replace": true
+  }
+}
